@@ -6,6 +6,7 @@ import com.springsecurity.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,16 +28,16 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or #id == authentication.principal.id")
     public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
-        log.info("UserController:getUser by id {}", id);
+        log.info("UserController:getUserById {}", id);
         return new ResponseEntity<>(userService.findUserById(id), HttpStatus.OK);
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
         log.info("UserController:getAllUsers");
-        // This method would require an additional service method to fetch all users
-        // Assuming userService has a method getAllUsers() that returns List<UserResponseDTO>
         return new ResponseEntity<>(userService.getAllUsers(), HttpStatus.OK);
     }
 }

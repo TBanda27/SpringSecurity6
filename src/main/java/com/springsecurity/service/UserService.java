@@ -47,14 +47,14 @@ public class UserService implements UserDetailsService {
     }
 
     public UserResponseDTO findUserById(Long id) {
-        log.info("UserController:findUserById {}", id);
+        log.info("UserService:findUserById - RequestedId: {}", id);
         User user = userRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("User not found"));
-        return  userMapper.userToUserResponseDTO(user);
+        return userMapper.userToUserResponseDTO(user);
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // Try to find by email first (for login), then fallback to username
+        log.info("UserService:loadUserByUsername {}", username);
         return userRepository.findByEmail(username)
                 .or(() -> userRepository.findByUsername(username))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));

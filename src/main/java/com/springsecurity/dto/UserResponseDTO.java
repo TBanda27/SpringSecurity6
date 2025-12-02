@@ -1,4 +1,5 @@
 package com.springsecurity.dto;
 
-public record UserResponseDTO(Long id, String username, String email) {
+import java.util.Set;
+public record UserResponseDTO(Long id, String username, String email, Set<String> roles) {
 }

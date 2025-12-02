@@ -67,4 +67,10 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+
+    public Set<String> getRolesAsStringSet() {
+        return roles.stream()
+                .map(Role::name)
+                .collect(Collectors.toSet());
+    }
 }
