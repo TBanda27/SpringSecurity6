@@ -20,7 +20,7 @@ public class JwtUtil {
     @Value("${jwt.secret:mySecretKeyForJWTTokenGenerationAndValidationPurposesOnly123456789}")
     private String secret;
 
-    @Value("${jwt.expiration:8640}") // 24 hours in milliseconds
+    @Value("${jwt.expiration:120000}") // 24 hours in milliseconds
     private Long expiration;
 
     private SecretKey getSigningKey() {

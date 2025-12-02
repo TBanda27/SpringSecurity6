@@ -13,6 +13,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -57,5 +58,13 @@ public class UserService implements UserDetailsService {
         return userRepository.findByEmail(username)
                 .or(() -> userRepository.findByUsername(username))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+    }
+
+    public List<UserResponseDTO> getAllUsers() {
+        log.info("UserService:getAllUsers");
+        List<User> users = userRepository.findAll();
+        return users.stream()
+                .map(userMapper::userToUserResponseDTO)
+                .toList();
     }
 }
