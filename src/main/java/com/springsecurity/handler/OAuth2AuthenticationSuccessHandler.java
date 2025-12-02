@@ -47,9 +47,7 @@ public class OAuth2AuthenticationSuccessHandler extends SavedRequestAwareAuthent
                     return userRepository.save(newUser);
                 });
         String token = jwtUtil.generateToken(user);
-        log.info("User: {}", user.getUsername());
-        log.info("Email: {}", user.getEmail());
-        log.info("Token: {}", token);
+        log.info("OAuth2 login successful - User: {} | Token: {}", user.getUsername(), token);
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(String.format(
